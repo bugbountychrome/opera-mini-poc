@@ -1,238 +1,35 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masuk - Akun</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f0f4f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    .login-card {
-      background-color: #ffffff;
-      width: 100%;
-      max-width: 450px;
-      padding: 48px 40px 36px;
-      border-radius: 28px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .brand-logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1a73e8;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 400;
-      color: #202124;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 16px;
-      color: #5f6368;
-      margin-bottom: 32px;
-    }
-
-    .input-group {
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 16px 14px;
-      font-size: 16px;
-      border: 1px solid #dadce0;
-      border-radius: 4px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .input-group input:focus {
-      border: 2px solid #1a73e8;
-      padding: 15px 13px;
-    }
-
-    .input-group label {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      background-color: #ffffff;
-      padding: 0 4px;
-      color: #5f6368;
-      font-size: 16px;
-      pointer-events: none;
-      transition: 0.2s ease all;
-    }
-
-    .input-group input:focus ~ label,
-    .input-group input:not(:placeholder-shown) ~ label {
-      top: 0;
-      font-size: 12px;
-      color: #1a73e8;
-    }
-
-    .input-group input:not(:focus):not(:placeholder-shown) ~ label {
-      color: #5f6368;
-    }
-
-    .link-btn {
-      display: inline-block;
-      color: #1a73e8;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      margin-top: 8px;
-      margin-bottom: 24px;
-    }
-
-    .link-btn:hover {
-      text-decoration: underline;
-    }
-
-    .info-text {
-      font-size: 14px;
-      color: #5f6368;
-      line-height: 1.5;
-      margin-bottom: 32px;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .btn-primary {
-      background-color: #1a73e8;
-      color: #ffffff;
-      border: none;
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 500;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .btn-primary:hover {
-      background-color: #1557b0;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .user-badge {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid #dadce0;
-      border-radius: 16px;
-      padding: 4px 12px;
-      font-size: 14px;
-      color: #3c4043;
-      margin-bottom: 24px;
-      cursor: pointer;
-    }
-  </style>
+  <title>Opera Mini Download Test</title>
 </head>
 <body>
-
-  <div class="login-card">
-    <!-- Ganti dengan logo atau nama aplikasi Anda -->
-    <div class="brand-logo">AplikasiSaya</div>
-
-    <!-- Langkah 1: Input Email -->
-    <div id="step-email">
-      <h1>Login</h1>
-      <p class="subtitle">Gunakan Akun AplikasiSaya Anda</p>
-
-      <div class="input-group">
-        <input type="email" id="email-input" placeholder=" " required>
-        <label for="email-input">Email atau nomor telepon</label>
-      </div>
-
-      <a href="#" class="link-btn">Lupa email?</a>
-
-      <p class="info-text">
-        Bukan komputer Anda? Gunakan mode Tamu untuk login secara pribadi.
-      </p>
-
-      <div class="actions">
-        <a href="#" class="link-btn" style="margin: 0;">Buat akun</a>
-        <button type="button" class="btn-primary" onclick="nextStep()">Selanjutnya</button>
-      </div>
-    </div>
-
-    <!-- Langkah 2: Input Kata Sandi -->
-    <div id="step-password" class="hidden">
-      <h1>Selamat datang</h1>
-      <div class="user-badge" onclick="prevStep()" title="Ganti akun">
-        <span id="display-email">user@contoh.com</span> &nbsp;&#9662;
-      </div>
-
-      <div class="input-group">
-        <input type="password" id="password-input" placeholder=" " required>
-        <label for="password-input">Masukkan sandi Anda</label>
-      </div>
-
-      <div style="margin-top: 12px; margin-bottom: 32px;">
-        <input type="checkbox" id="show-pass" onclick="togglePassword()">
-        <label for="show-pass" style="font-size: 14px; color: #202124; cursor: pointer;">Tampilkan sandi</label>
-      </div>
-
-      <div class="actions">
-        <a href="#" class="link-btn" style="margin: 0;">Lupa sandi?</a>
-        <button type="button" class="btn-primary" onclick="submitDemo()">Masuk</button>
-      </div>
-    </div>
-  </div>
+  <h3>Download Navigation Test</h3>
 
   <script>
-    function nextStep() {
-      const email = document.getElementById('email-input').value.trim();
-      if (!email) {
-        alert('Silakan masukkan email terlebih dahulu.');
-        return;
-      }
-      document.getElementById('display-email').textContent = email;
-      document.getElementById('step-email').classList.add('hidden');
-      document.getElementById('step-password').classList.remove('hidden');
+    const target =
+      "https://bugbountychrome.github.io/opera-mini-poc";
+
+    async function run() {
+      const file = new Blob(
+        ["Opera Mini navigation test"],
+        { type: "text/plain" }
+      );
+
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "navigation-test.txt";
+
+      link.click();
+
+      setTimeout(() => {
+        URL.revokeObjectURL(link.href);
+        location.assign(target);
+      }, 1000);
     }
 
-    function prevStep() {
-      document.getElementById('step-password').classList.add('hidden');
-      document.getElementById('step-email').classList.remove('hidden');
-    }
-
-    function togglePassword() {
-      const passInput = document.getElementById('password-input');
-      passInput.type = passInput.type === 'password' ? 'text' : 'password';
-    }
-
-    function submitDemo() {
-      alert('Ini adalah tampilan simulasi antarmuka (UI) tanpa koneksi backend.');
-    }
+    run();
   </script>
-
 </body>
 </html>
