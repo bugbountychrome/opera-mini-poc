@@ -1,35 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Opera Mini Download Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opera Mini Address Bar Test</title>
 </head>
 <body>
-  <h3>Download Navigation Test</h3>
+  <h3>Opera Mini Address Bar Synchronization Test</h3>
 
   <script>
-    const target =
-      "https://bugbountychrome.github.io/opera-mini-poc";
+    (() => {
+      const originalURL = location.href;
 
-    async function run() {
-      const file = new Blob(
-        ["Opera Mini navigation test"],
-        { type: "text/plain" }
-      );
-
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(file);
-      link.download = "navigation-test.txt";
-
-      link.click();
-
+      // Test 1: Automatic JavaScript dialog
       setTimeout(() => {
-        URL.revokeObjectURL(link.href);
-        location.assign(target);
-      }, 1000);
-    }
+        alert("Opera Mini navigation test");
 
-    run();
+        // Record the committed document URL after dialog closes
+        console.log("Document URL:", location.href);
+        console.log("Original URL:", originalURL);
+      }, 500);
+    })();
   </script>
 </body>
 </html>
