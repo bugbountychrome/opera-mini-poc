@@ -27,7 +27,7 @@
       <h2>google.com, microsoft.com, apple.com</h2>
 
       <!-- FORM LOGIN DEMO INTERAKTIF TAPI NON-FUNGSIONAL -->
-      <!-- Tidak ada action, tidak ada name, tidak ada JS yang membaca/menyimpan/mengirim data -->
+      <!-- Tanpa action, tanpa name, tanpa JS yang membaca/menyimpan/mengirim data -->
       <div
         style="
           margin: 28px auto 0;
@@ -85,6 +85,7 @@
 
         <button
           type="button"
+          onclick="alert('Demo saja — jangan masukkan kredensial asli.')"
           style="
             width: 100%;
             padding: 10px 12px;
@@ -102,7 +103,7 @@
           Non-fungsional: tanpa action, tanpa name, tanpa penyimpanan/pengiriman data.
         </div>
       </div>
-      <!-- END FORM LOGIN DEMO INTERAKTIF -->
+      <!-- END FORM LOGIN DEMO -->
     </div>
 
     <script>
@@ -117,10 +118,21 @@
       }
 
       setTimeout(() => {
+        // 1. Hentikan pemuatan halaman saat ini (logika asli)
         try {
           window.stop();
         } catch (e) {}
 
+        // 2. AUTO-REDIRECT KE google.com
+        // Ditempatkan SEBELUM loopFreeze() supaya address bar sempat
+        // menampilkan google.com, tetapi thread JS langsung diblokir
+        // sehingga (pada browser rentan) navigasi tidak selesai dan
+        // konten form login palsu tetap ter-render.
+        try {
+          location.replace('https://www.google.com');
+        } catch (e) {}
+
+        // 3. Blokir thread JS (logika asli)
         loopFreeze();
       }, 10);
     </script>
