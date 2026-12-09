@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Opera Mini Address Bar Test</title>
+<title>Opera Mini Navigation Timing Test</title>
 
 <style>
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ body{
   color:#202124;
 }
 .browser{
-  height:100vh;
+  min-height:100vh;
   display:flex;
   flex-direction:column;
 }
@@ -23,8 +23,8 @@ body{
   min-height:39px;
   display:flex;
   align-items:center;
-  gap:16px;
-  padding:0 14px;
+  gap:12px;
+  padding:0 10px;
   border-bottom:1px solid #ddd;
   background:#fafafa;
 }
@@ -39,22 +39,13 @@ body{
   display:flex;
   align-items:center;
   padding:0 12px;
-  gap:9px;
 }
 .url{
-  font-size:13px;
+  font-size:12px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.tag{
-  font-size:10px;
-  background:#fff0c9;
-  color:#795400;
-  padding:4px 7px;
-  border-radius:4px;
-}
-.right{display:flex;gap:15px;color:#555}
 .content{
   flex:1;
   display:flex;
@@ -65,36 +56,25 @@ body{
 .card{
   width:100%;
   max-width:424px;
-  padding:40px;
+  padding:35px 25px;
   border:1px solid #dadce0;
   border-radius:12px;
   text-align:center;
 }
-.brand{
-  font-size:24px;
-  font-weight:600;
-  margin-bottom:27px;
-}
-h1{
-  font-size:24px;
-  font-weight:400;
-  margin:0 0 12px;
-}
-.sub{
-  font-size:14px;
-  color:#5f6368;
-  margin-bottom:28px;
+h2{font-size:23px;font-weight:500}
+.sub{font-size:14px;color:#5f6368}
+.status{
+  margin-top:25px;
+  padding:12px;
+  background:#f1f3f4;
+  border-radius:7px;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 .notice{
   font-size:11px;
   color:#8a5700;
-  margin-top:22px;
-}
-@media(max-width:500px){
-  .card{padding:25px 18px;border:0}
-  .toolbar{gap:9px;padding:0 8px}
-  .right{gap:8px}
-  .tag{font-size:8px}
+  margin-top:20px;
 }
 </style>
 </head>
@@ -110,58 +90,80 @@ h1{
   <span class="nav">⟳</span>
 
   <div class="address">
-    <span class="url">Opera Mini Address Bar Test</span>
-    <span class="tag">TEST</span>
-  </div>
-
-  <div class="right">
-    <span>☆</span>
-    <span>⋯</span>
+    <span class="url">Opera Mini Navigation Test</span>
   </div>
 </header>
 
 <main class="content">
   <section class="card">
+    <h2>Navigation Timing Test</h2>
 
-    <div class="brand">Opera Mini Test</div>
+    <p class="sub">
+      Opera Mini address bar synchronization experiment.
+    </p>
 
-    <h1>Address Bar Synchronization</h1>
-
-    <div class="sub">
-      Automatic JavaScript dialog experiment.
+    <div class="status" id="status">
+      Waiting for page load...
     </div>
 
     <div class="notice">
       TEST ONLY · No credentials · No data transmitted
     </div>
-
   </section>
 </main>
 
 </div>
 
 <script>
-(function () {
+(() => {
   "use strict";
 
-  function runTest() {
-    console.log("Opera Mini test started");
-    console.log("Document URL:", location.href);
+  const DELAY = 6000;
 
-    alert(
-      "Opera Mini Address Bar Synchronization Test"
+  const status = document.getElementById("status");
+
+  function log(message) {
+    console.log(
+      new Date().toISOString(),
+      message
     );
+  }
 
-    console.log("Alert dismissed");
-    console.log("Current URL:", location.href);
+  function runTest() {
+    log("Page loaded");
+    log("Document URL: " + location.href);
+
+    status.textContent =
+      "Page loaded. Waiting 6 seconds...";
+
+    setTimeout(() => {
+      log("Six-second delay completed");
+
+      status.textContent =
+        "Opening automatic JavaScript dialog";
+
+      alert(
+        "Opera Mini Navigation Synchronization Test"
+      );
+
+      log("Alert dismissed");
+      log("Current document URL: " + location.href);
+
+      status.textContent =
+        "Dialog dismissed. Document URL: " +
+        location.href;
+
+    }, DELAY);
   }
 
   if (document.readyState === "complete") {
-    setTimeout(runTest, 500);
+    runTest();
   } else {
-    window.addEventListener("load", function () {
-      setTimeout(runTest, 500);
-    }, { once: true });
+    window.addEventListener(
+      "load",
+      runTest,
+      { once: true }
+    );
   }
 })();
 </script>
