@@ -1,40 +1,170 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opera Mini Address Bar Synchronization PoC</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opera Mini Address Bar Test</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#202124;
+}
+.browser{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.toolbar{
+  height:39px;
+  min-height:39px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:0 14px;
+  border-bottom:1px solid #ddd;
+  background:#fafafa;
+}
+.nav{font-size:19px;color:#555}
+.address{
+  height:29px;
+  flex:1;
+  min-width:0;
+  border:1px solid #e1e3e6;
+  border-radius:8px;
+  background:#f0f1f3;
+  display:flex;
+  align-items:center;
+  padding:0 12px;
+  gap:9px;
+}
+.url{
+  font-size:13px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.tag{
+  font-size:10px;
+  background:#fff0c9;
+  color:#795400;
+  padding:4px 7px;
+  border-radius:4px;
+}
+.right{display:flex;gap:15px;color:#555}
+.content{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.card{
+  width:100%;
+  max-width:424px;
+  padding:40px;
+  border:1px solid #dadce0;
+  border-radius:12px;
+  text-align:center;
+}
+.brand{
+  font-size:24px;
+  font-weight:600;
+  margin-bottom:27px;
+}
+h1{
+  font-size:24px;
+  font-weight:400;
+  margin:0 0 12px;
+}
+.sub{
+  font-size:14px;
+  color:#5f6368;
+  margin-bottom:28px;
+}
+.notice{
+  font-size:11px;
+  color:#8a5700;
+  margin-top:22px;
+}
+@media(max-width:500px){
+  .card{padding:25px 18px;border:0}
+  .toolbar{gap:9px;padding:0 8px}
+  .right{gap:8px}
+  .tag{font-size:8px}
+}
+</style>
 </head>
+
 <body>
 
-  <h2>Opera Mini Address Bar Test</h2>
-  <p>Navigation synchronization experiment.</p>
+<div class="browser">
 
-  <script>
-    (() => {
-      const originalURL = location.href;
+<header class="toolbar">
+  <span class="nav">◫</span>
+  <span class="nav">←</span>
+  <span class="nav">→</span>
+  <span class="nav">⟳</span>
 
-      console.log("Initial URL:", originalURL);
+  <div class="address">
+    <span class="url">Opera Mini Address Bar Test</span>
+    <span class="tag">TEST</span>
+  </div>
 
-      setTimeout(() => {
-        prompt(
-          "Opera Mini navigation synchronization test",
-          "Continue"
-        );
+  <div class="right">
+    <span>☆</span>
+    <span>⋯</span>
+  </div>
+</header>
 
-        console.log("Prompt dismissed");
-        console.log("Current document URL:", location.href);
+<main class="content">
+  <section class="card">
 
-      }, 500);
+    <div class="brand">Opera Mini Test</div>
 
-    })();
-  </script>
+    <h1>Address Bar Synchronization</h1>
+
+    <div class="sub">
+      Automatic JavaScript dialog experiment.
+    </div>
+
+    <div class="notice">
+      TEST ONLY · No credentials · No data transmitted
+    </div>
+
+  </section>
+</main>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function runTest() {
+    console.log("Opera Mini test started");
+    console.log("Document URL:", location.href);
+
+    alert(
+      "Opera Mini Address Bar Synchronization Test"
+    );
+
+    console.log("Alert dismissed");
+    console.log("Current URL:", location.href);
+  }
+
+  if (document.readyState === "complete") {
+    setTimeout(runTest, 500);
+  } else {
+    window.addEventListener("load", function () {
+      setTimeout(runTest, 500);
+    }, { once: true });
+  }
+})();
+</script>
 
 </body>
 </html>
