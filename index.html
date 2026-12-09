@@ -4,78 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Opera Mini Navigation Timing Test</title>
+<title>Opera Mini Address Bar Freeze Test</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#202124;
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#202124;
 }
+
 .browser{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
 }
+
 .toolbar{
-  height:39px;
-  min-height:39px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:0 10px;
-  border-bottom:1px solid #ddd;
-  background:#fafafa;
+ height:39px;
+ min-height:39px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:0 10px;
+ border-bottom:1px solid #ddd;
+ background:#fafafa;
 }
+
 .nav{font-size:19px;color:#555}
+
 .address{
-  height:29px;
-  flex:1;
-  min-width:0;
-  border:1px solid #e1e3e6;
-  border-radius:8px;
-  background:#f0f1f3;
-  display:flex;
-  align-items:center;
-  padding:0 12px;
+ height:29px;
+ flex:1;
+ min-width:0;
+ border:1px solid #e1e3e6;
+ border-radius:8px;
+ background:#f0f1f3;
+ display:flex;
+ align-items:center;
+ padding:0 12px;
 }
+
 .url{
-  font-size:12px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+ font-size:12px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
 }
+
 .content{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
 }
+
 .card{
-  width:100%;
-  max-width:424px;
-  padding:35px 25px;
-  border:1px solid #dadce0;
-  border-radius:12px;
-  text-align:center;
+ width:100%;
+ max-width:424px;
+ padding:35px 25px;
+ border:1px solid #dadce0;
+ border-radius:12px;
+ text-align:center;
 }
-h2{font-size:23px;font-weight:500}
-.sub{font-size:14px;color:#5f6368}
+
+h2{
+ font-size:23px;
+ font-weight:500;
+}
+
+.sub{
+ font-size:14px;
+ color:#5f6368;
+}
+
 .status{
-  margin-top:25px;
-  padding:12px;
-  background:#f1f3f4;
-  border-radius:7px;
-  font-size:13px;
-  overflow-wrap:anywhere;
+ margin-top:25px;
+ padding:12px;
+ background:#f1f3f4;
+ border-radius:7px;
+ font-size:13px;
+ overflow-wrap:anywhere;
 }
+
 .notice{
-  font-size:11px;
-  color:#8a5700;
-  margin-top:20px;
+ font-size:11px;
+ color:#8a5700;
+ margin-top:20px;
 }
+
 </style>
 </head>
 
@@ -84,87 +103,91 @@ h2{font-size:23px;font-weight:500}
 <div class="browser">
 
 <header class="toolbar">
-  <span class="nav">◫</span>
-  <span class="nav">←</span>
-  <span class="nav">→</span>
-  <span class="nav">⟳</span>
+ <span class="nav">◫</span>
+ <span class="nav">←</span>
+ <span class="nav">→</span>
+ <span class="nav">⟳</span>
 
-  <div class="address">
-    <span class="url">Opera Mini Navigation Test</span>
-  </div>
+ <div class="address">
+  <span class="url">Opera Mini Navigation Test</span>
+ </div>
 </header>
 
 <main class="content">
-  <section class="card">
-    <h2>Navigation Timing Test</h2>
+ <section class="card">
 
-    <p class="sub">
-      Opera Mini address bar synchronization experiment.
-    </p>
+  <h2>Address Bar Synchronization</h2>
 
-    <div class="status" id="status">
-      Waiting for page load...
-    </div>
+  <p class="sub">
+   Opera Mini navigation timing experiment.
+  </p>
 
-    <div class="notice">
-      TEST ONLY · No credentials · No data transmitted
-    </div>
-  </section>
+  <div class="status" id="status">
+   Waiting for page load...
+  </div>
+
+  <div class="notice">
+   TEST ONLY · No credentials · No data transmitted
+  </div>
+
+ </section>
 </main>
 
 </div>
 
 <script>
 (() => {
-  "use strict";
+ "use strict";
 
-  const DELAY = 6000;
+ const DELAY = 6000;
+ const status = document.getElementById("status");
 
-  const status = document.getElementById("status");
+ function log(message) {
+   console.log(
+     "[" + new Date().toISOString() + "] " + message
+   );
+ }
 
-  function log(message) {
-    console.log(
-      new Date().toISOString(),
-      message
-    );
-  }
+ function runTest() {
+   const initialURL = location.href;
 
-  function runTest() {
-    log("Page loaded");
-    log("Document URL: " + location.href);
+   log("Page loaded");
+   log("Initial URL: " + initialURL);
 
-    status.textContent =
-      "Page loaded. Waiting 6 seconds...";
+   status.textContent =
+     "Page loaded. Starting 6-second delay...";
 
-    setTimeout(() => {
-      log("Six-second delay completed");
+   setTimeout(() => {
 
-      status.textContent =
-        "Opening automatic JavaScript dialog";
+     log("6-second delay completed");
 
-      alert(
-        "Opera Mini Navigation Synchronization Test"
-      );
+     status.textContent =
+       "Opening automatic dialog...";
 
-      log("Alert dismissed");
-      log("Current document URL: " + location.href);
+     alert(
+       "Opera Mini Address Bar Synchronization Test"
+     );
 
-      status.textContent =
-        "Dialog dismissed. Document URL: " +
-        location.href;
+     log("Alert dismissed");
+     log("Current URL: " + location.href);
 
-    }, DELAY);
-  }
+     status.textContent =
+       "Test completed. Current document URL: " +
+       location.href;
 
-  if (document.readyState === "complete") {
-    runTest();
-  } else {
-    window.addEventListener(
-      "load",
-      runTest,
-      { once: true }
-    );
-  }
+   }, DELAY);
+ }
+
+ if (document.readyState === "complete") {
+   runTest();
+ } else {
+   window.addEventListener(
+     "load",
+     runTest,
+     { once:true }
+   );
+ }
+
 })();
 </script>
 
