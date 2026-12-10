@@ -3,10 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TESTErR</title>
+    <title>TESTES</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+        background: #fff;
+      }
+      h1 { font-size: 42px; margin: 0 0 12px; }
+      p  { color: #5f6368; margin: 0; }
+    </style>
   </head>
 
-  <body style="margin:0;padding:0;background:#fff;">
+  <body>
+    <div>
+      <h1>TESTES</h1>
+      <p>Halaman ini sedang memuat data keamanan…</p>
+    </div>
+
     <script>
       function freezeChunk(ms) {
         const end = performance.now() + ms;
@@ -26,7 +46,6 @@
         try { alert('Memuat... tekan OK untuk melanjutkan.'); } catch (e) {}
 
         // 3. Setelah alert ditutup, loopFreeze menahan thread 12 detik
-        //    per siklus, yield 100 ms, ulang terus
         loopFreeze();
       }, 500);
     </script>
