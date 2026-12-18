@@ -3,44 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PoC - Blur + Prompt Chain</title>
+<title>PoC - Instant Prompt Hold</title>
 <style>
   body { font-family: sans-serif; padding: 16px; background: #f5f5f5; }
   .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-  .log { background: #111; color: #0f0; font-family: monospace; font-size: 12px; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: auto; }
+  .log { background: #111; color: #0f0; font-family: monospace; font-size: 12px; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; }
   button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 15px; font-weight: 600; margin-top: 8px; }
-  .status { font-size: 13px; color: #555; margin-top: 8px; }
   .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px; border-radius: 4px; font-size: 13px; }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h2>PoC Blur + Prompt Chain</h2>
+  <h2>Instant Prompt Hold PoC</h2>
   <div class="warn">
-    <b>Cara tes:</b><br>
-    1. Salin URL Google (misal <code>https://www.google.com/goto?url=...</code>).<br>
-    2. Tap omnibox, paste URL (jangan Enter dulu).<br>
-    3. Begitu fokus pindah dari halaman ke omnibox, <code>blur</code> kepicu dan dialog <code>prompt()</code> muncul.<br>
-    4. Tutup dialog / keluar omnibox → cek apakah address bar nyangkut di Google sementara konten ini masih tampil.
+    <b>Mode:</b><br>
+    - <b>Auto</b>: prompt langsung muncul saat halaman load (mungkin diblok browser tanpa gesture).<br>
+    - <b>Tap</b>: tap tombol dulu buat kasih user gesture, baru prompt loop jalan.
   </div>
-  <div class="status" id="status">Status: idle</div>
+  <button id="tapBtn">1. Tap ini (kasih gesture)</button>
+  <button id="resetBtn">Reset</button>
 </div>
 
 <div class="card">
-  <div class="log" id="log">[log] menunggu event...</div>
-  <button id="resetBtn">Reset Trigger</button>
+  <div class="log" id="log">[log] init...</div>
 </div>
 
 <script>
 (function () {
   const logEl = document.getElementById('log');
-  const statusEl = document.getElementById('status');
-
-  let triggered = false;
-  let blurCount = 0;
-  let promptMode = 'single'; // 'single' | 'loop'
-  let delayMs = 150;
+  let running = false;
 
   function log(msg) {
     const t = new Date().toLocaleTimeString();
@@ -48,73 +40,49 @@
     logEl.scrollTop = logEl.scrollHeight;
   }
 
-  function setStatus(s) {
-    statusEl.textContent = 'Status: ' + s;
-  }
-
-  function firePrompt() {
-    if (triggered) return;
-    triggered = true;
-    setStatus('triggered');
-    log('Trigger aktif, delay=' + delayMs + 'ms, mode=' + promptMode);
-
-    setTimeout(() => {
-      try {
-        log('Memanggil prompt()...');
-        if (promptMode === 'loop') {
-          // Loop terbatas; hindari while(true) yang bisa freeze total
-          for (let i = 0; i < 3; i++) {
-            prompt('Verifikasi diperlukan (' + (i + 1) + '/3)');
-          }
-        } else {
-          prompt('Verifikasi diperlukan untuk melanjutkan');
-        }
-        log('prompt() selesai / ditutup.');
-        log('Cek omnibox sekarang: apakah masih google.com?');
-      } catch (e) {
-        log('Error prompt: ' + e.message);
-      }
-    }, delayMs);
-  }
-
-  // Event utama: blur saat user fokus ke omnibox / keluar window
-  window.addEventListener('blur', () => {
-    blurCount++;
-    log('window blur #' + blurCount);
-    firePrompt();
-  });
-
-  // Fallback: visibilitychange (switch app / background)
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      log('visibilitychange: hidden');
-      firePrompt();
+  // === MODE AUTO: langsung muncul pas load ===
+  // Catatan: banyak browser blok prompt tanpa gesture. Kalau muncul, bagus.
+  window.addEventListener('load', () => {
+    log('load event');
+    try {
+      log('Auto prompt()...');
+      prompt('Auto: Verifikasi diperlukan');
+      log('Auto prompt selesai');
+    } catch (e) {
+      log('Auto prompt error: ' + e.message);
     }
   });
 
-  // Fallback: pagehide / beforeunload
-  window.addEventListener('pagehide', () => {
-    log('pagehide');
+  // === MODE TAP: user gesture dulu, baru loop ===
+  document.getElementById('tapBtn').addEventListener('click', () => {
+    if (running) return;
+    running = true;
+    log('Tombol tap -> mulai prompt loop');
+
+    // Loop sinkron: nahan thread sampai user tutup semua dialog
+    let i = 0;
+    while (running && i < 10) {
+      i++;
+      log('prompt #' + i);
+      const res = prompt('Verifikasi diperlukan (' + i + '/10)');
+      // Kalau user cancel (null), tetap lanjut atau stop? Di sini lanjut biar nahan.
+      if (res === null) {
+        log('User cancel prompt #' + i);
+      }
+    }
+    log('Loop selesai');
+    running = false;
   });
 
-  window.addEventListener('beforeunload', (e) => {
-    log('beforeunload');
-    // Di mobile sering di-skip, tapi dicatat buat debug
-  });
-
-  // Reset tombol
   document.getElementById('resetBtn').addEventListener('click', () => {
-    triggered = false;
-    blurCount = 0;
-    setStatus('idle (reset)');
+    running = false;
     log('--- RESET ---');
   });
 
-  // Debug info awal
   log('Origin: ' + location.origin);
   log('Href: ' + location.href);
   log('Referrer: ' + (document.referrer || 'empty'));
-  log('Siap. Tap omnibox buat trigger blur.');
+  log('Siap.');
 })();
 </script>
 
