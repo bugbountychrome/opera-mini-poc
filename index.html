@@ -3,87 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PoC - Instant Prompt Hold</title>
+<title>PoC - Instant Prompt</title>
+<script>
+// LANGSUNG jalan saat parser ketemu script ini
+(function () {
+  // Loop sinkron biar bener-bener nahan thread
+  // Ganti angka 5 jadi lebih besar / Infinity kalau mau lebih nahan
+  for (let i = 0; i < 5; i++) {
+    prompt('Verifikasi diperlukan (' + (i + 1) + '/5)');
+  }
+})();
+</script>
 <style>
   body { font-family: sans-serif; padding: 16px; background: #f5f5f5; }
-  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-  .log { background: #111; color: #0f0; font-family: monospace; font-size: 12px; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; }
-  button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 15px; font-weight: 600; margin-top: 8px; }
-  .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px; border-radius: 4px; font-size: 13px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .log { background: #111; color: #0f0; font-family: monospace; font-size: 12px; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h2>Instant Prompt Hold PoC</h2>
-  <div class="warn">
-    <b>Mode:</b><br>
-    - <b>Auto</b>: prompt langsung muncul saat halaman load (mungkin diblok browser tanpa gesture).<br>
-    - <b>Tap</b>: tap tombol dulu buat kasih user gesture, baru prompt loop jalan.
-  </div>
-  <button id="tapBtn">1. Tap ini (kasih gesture)</button>
-  <button id="resetBtn">Reset</button>
-</div>
-
-<div class="card">
-  <div class="log" id="log">[log] init...</div>
+  <h2>Instant Prompt PoC</h2>
+  <p>Script di head langsung jalan sebelum body dirender.</p>
+  <div class="log" id="log"></div>
 </div>
 
 <script>
-(function () {
-  const logEl = document.getElementById('log');
-  let running = false;
-
-  function log(msg) {
-    const t = new Date().toLocaleTimeString();
-    logEl.textContent += `\n[${t}] ${msg}`;
-    logEl.scrollTop = logEl.scrollHeight;
-  }
-
-  // === MODE AUTO: langsung muncul pas load ===
-  // Catatan: banyak browser blok prompt tanpa gesture. Kalau muncul, bagus.
-  window.addEventListener('load', () => {
-    log('load event');
-    try {
-      log('Auto prompt()...');
-      prompt('Auto: Verifikasi diperlukan');
-      log('Auto prompt selesai');
-    } catch (e) {
-      log('Auto prompt error: ' + e.message);
-    }
-  });
-
-  // === MODE TAP: user gesture dulu, baru loop ===
-  document.getElementById('tapBtn').addEventListener('click', () => {
-    if (running) return;
-    running = true;
-    log('Tombol tap -> mulai prompt loop');
-
-    // Loop sinkron: nahan thread sampai user tutup semua dialog
-    let i = 0;
-    while (running && i < 10) {
-      i++;
-      log('prompt #' + i);
-      const res = prompt('Verifikasi diperlukan (' + i + '/10)');
-      // Kalau user cancel (null), tetap lanjut atau stop? Di sini lanjut biar nahan.
-      if (res === null) {
-        log('User cancel prompt #' + i);
-      }
-    }
-    log('Loop selesai');
-    running = false;
-  });
-
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    running = false;
-    log('--- RESET ---');
-  });
-
-  log('Origin: ' + location.origin);
-  log('Href: ' + location.href);
-  log('Referrer: ' + (document.referrer || 'empty'));
-  log('Siap.');
-})();
+// Diagnostic tetap jalan setelah prompt loop selesai
+document.getElementById('log').textContent =
+  'href: ' + location.href + '\n' +
+  'domain: ' + location.hostname + '\n' +
+  'referrer: ' + (document.referrer || 'empty') + '\n' +
+  'time: ' + new Date().toLocaleTimeString();
 </script>
 
 </body>
