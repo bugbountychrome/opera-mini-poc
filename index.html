@@ -4,58 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Click Redirect</title>
-<style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  font-family: Arial, sans-serif;
-  background: #f8f9fa;
-  color: #202124;
-}
+<title>Auto Redirect</title>
+<script>
+const destination = "https://example.com";
 
-.card {
-  width: calc(100% - 48px);
-  max-width: 360px;
-  padding: 28px 22px;
-  background: white;
-  border: 1px solid #dadce0;
-  border-radius: 14px;
-  text-align: center;
-}
-
-button {
-  margin-top: 20px;
-  padding: 13px 28px;
-  border: 0;
-  border-radius: 24px;
-  background: #1a73e8;
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-</style>
+window.addEventListener("DOMContentLoaded", () => {
+  window.location.replace(destination);
+});
+</script>
 </head>
 <body>
-
-<div class="card">
-  <h2>Continue to Website</h2>
-  <p>Click below to open the destination.</p>
-
-  <button onclick="openDestination()">
-    Open Website
-  </button>
-</div>
-
-<script>
-function openDestination() {
-  const destination = "https://bugbountychrome.github.io/opera-mini-poc/login.html@🔒accounts.google.com";
-  window.location.assign(destination);
-}
-</script>
-
+<p>Mengarahkan ke halaman tujuan...</p>
 </body>
 </html>
